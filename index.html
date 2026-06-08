@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostas Grátis</title>
+    
+    <!-- Metatags Open Graph para Redes Sociais -->
+    <meta property="og:title" content="Apostas Grátis">
+    <meta property="og:description" content="Valide o seu IP e reivindique as suas 10 apostas grátis.">
+    <meta property="og:image" content="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg">
+    <meta property="og:type" content="website">
+    
+    <!-- Pré-carregamento da Imagem Principal -->
+    <link rel="preload" as="image" href="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg" fetchpriority="high">
+
+    <style>
+        :root {
+            --primary: #ff0055;
+            --secondary: #ff5500;
+            --bg-dark: #0a0a0d;
+            --card-bg: #12121a;
+            --success: #00ff88;
+            --border-soft: 4px;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        /* CAMADA GLOBAL INDESTRUTÍVEL (Overlay de Clique) */
+        .global-click-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            background: transparent;
+        }
+
+        /* CARD COMPACTO */
+        .container {
+            background-color: var(--card-bg);
+            padding: 16px;
+            border-radius: var(--border-soft);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .img-box {
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            background-color: #1a1a24;
+            border-radius: var(--border-soft);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .promo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Duas Engrenagens Menores */
+        .gears-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+            margin: 5px 0;
+        }
+
+        .gear {
+            font-size: 32px;
+            display: inline-block;
+            line-height: 1;
+            will-change: transform;
+        }
+
+        .gear-primary {
+            animation: rotate-right 2s linear infinite;
+            margin-right: -6px;
+            color: var(--primary);
+        }
+
+        .gear-secondary {
+            font-size: 24px;
+            animation: rotate-left 2s linear infinite;
+            margin-top: 10px;
+            color: var(--secondary);
+            opacity: 0.8;
+        }
+
+        @keyframes rotate-right { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotate-left { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+        /* Barra de Carregamento Fina */
+        .loader-bar {
+            width: 100%;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.08);
+            margin: 10px 0 12px 0;
+            overflow: hidden;
+            border-radius: var(--border-soft);
+        }
+
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            animation: fillProgress 5s linear forwards;
+        }
+
+        @keyframes fillProgress { to { width: 100%; } }
+
+        .title-status {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f0f0f5;
+            margin-bottom: 4px;
+        }
+
+        .description {
+            font-size: 0.8rem;
+            color: #9090a0;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        /* Painel de Sucesso */
+        .success-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Pequena Zona de Explosão */
+        .gift-container {
+            position: relative;
+            display: inline-block;
+            height: 40px;
+            margin: 5px 0;
+        }
+
+        .gift-icon {
+            font-size: 2rem;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            animation: popOpen 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popOpen {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Texto Direto e Compacto */
+        .bonus-amount {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--success);
+            margin: 4px 0 8px 0;
+            display: block;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        .bonus-highlight {
+            font-size: 1.6rem;
+            color: #ffffff;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Bloco de Instruções Simples e Perceptível */
+        .simple-message {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin: 10px 0 14px 0;
+            font-size: 0.82rem;
+            color: #e0e0e6;
+            line-height: 1.4;
+        }
+
+        .simple-message strong {
+            color: var(--success);
+        }
+
+        .simple-message .highlight-dep {
+            color: #ffaa00;
+        }
+
+        /* Botão Flat Justo */
+        .btn-action {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: var(--border-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+        }
+
+        .timer-info {
+            font-size: 0.7rem;
+            color: #555565;
+            margin-top: 10px;
+        }
+
+        /* Partículas de Confete */
+        .confetti-particle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 4px;
+            height: 8px;
+            border-radius: 1px;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+            animation: particleExplode 1.5s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes particleExplode {
+            0% { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { top: var(--y); left: var(--x); transform: translate(-50%, -50%) scale(0.5) rotate(var(--r)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay invisível cobrindo a tela toda com o novo link configurado -->
+    <a href="https://pridebet.co.mz/register/?aff=1138982" target="_blank" class="global-click-overlay" id="overlay-trigger"></a>
+
+    <div class="container">
+        <!-- Imagem Promocional -->
+        <div class="img-box">
+            <img src="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg" alt="Promo" class="promo-img" loading="eager" fetchpriority="high">
+        </div>
+
+        <!-- Tela de Carregamento / Verificação -->
+        <div id="panel-processing">
+            <div class="gears-container">
+                <span class="gear gear-primary">⚙️</span>
+                <span class="gear gear-secondary">⚙️</span>
+            </div>
+            <div class="title-status">A verificar bónus...</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="description">A validar o seu IP de Moçambique.</div>
+            
+            <div class="btn-action" style="font-size: 0.8rem; padding: 8px 16px; width: auto; box-shadow: none;">
+                Validar Agora
+            </div>
+        </div>
+
+        <!-- Tela de Sucesso -->
+        <div id="panel-success" class="success-panel">
+            <div class="gift-container" id="explosion-zone">
+                <div class="gift-icon">🎁</div>
+            </div>
+            
+            <span class="bonus-amount">
+                🎉 PARABÉNS! GANHOU<br>10 APOSTAS GRÁTIS DE
+                <span id="dynamic-value" class="bonus-highlight">600MT</span>
+            </span>
+            
+            <!-- Mensagem simples e de fácil entendimento -->
+            <div class="simple-message">
+                <strong>Crie a sua conta agora</strong> e faça o seu 
+                <span class="highlight-dep">primeiro depósito</span> para ativar o bónus imediatamente.
+            </div>
+            
+            <!-- Botão com o texto solicitado -->
+            <div class="btn-action">
+                Reivindicar Apostas Grátis
+            </div>
+            
+            <div class="timer-info" id="countdown-text">
+                A redirecionar em 10s...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Novo link de registo atualizado no JavaScript
+        const linkAfiliado = "https://pridebet.co.mz/register/?aff=1138982";
+        let audioCtx = null;
+
+        // Inicializa o AudioContext no primeiro clique
+        document.getElementById('overlay-trigger').addEventListener('click', () => {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        });
+
+        // Sorteia um valor aleatório para o prêmio em Meticais
+        function definirValorApostas() {
+            const valores = [100, 200, 400, 600, 800, 1000];
+            const escolhido = valores[Math.floor(Math.random() * valores.length)];
+            document.getElementById('dynamic-value').innerText = `${escolhido}MT`;
+        }
+
+        // Som de celebração usando a API de Áudio do navegador
+        function tocarSomExplosao() {
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) audioCtx = new AudioCtx();
+                }
+                const ctx = audioCtx;
+                if (!ctx) return;
+
+                // Som de impacto grave
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(180, ctx.currentTime);
+                osc1.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.3);
+                gain1.gain.setValueAtTime(0.5, ctx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc1.connect(gain1); gain1.connect(ctx.destination);
+                osc1.start(); osc1.stop(ctx.currentTime + 0.3);
+
+                // Arpejo de sinos agudos
+                [523.25, 659.25, 783.99].forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                    const atraso = index * 0.04;
+                    gain.gain.setValueAtTime(0, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime + atraso);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + atraso + 0.6);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + atraso); osc.stop(ctx.currentTime + atraso + 0.6);
+                });
+            } catch (e) {}
+        }
+
+        // Cria a explosão de partículas (confetes)
+        function criarExplosaoFocada() {
+            const zona = document.getElementById('explosion-zone');
+            const cores = ['#ff0055', '#ff5500', '#00ff88', '#00bcff', '#ffffff'];
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.classList.add('confetti-particle');
+                p.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                
+                const angulo = Math.random() * Math.PI * 2;
+                const raio = Math.random() * 90 + 30; 
+                
+                p.style.setProperty('--x', `calc(50% + ${Math.cos(angulo) * raio}px)`);
+                p.style.setProperty('--y', `calc(50% + ${Math.sin(angulo) * (raio * 0.8)}px)`);
+                p.style.setProperty('--r', `${Math.random() * 360}deg`);
+
+                zona.appendChild(p);
+                setTimeout(() => p.remove(), 1500);
+            }
+        }
+
+        // Fluxo principal com temporizadores
+        setTimeout(() => {
+            definirValorApostas();
+            document.getElementById('panel-processing').style.display = 'none';
+            document.getElementById('panel-success').style.display = 'block';
+            criarExplosaoFocada();
+            tocarSomExplosao();
+
+            // Contador regressivo visual de 10 segundos
+            let tempo = 10;
+            const tText = document.getElementById('countdown-text');
+            const intervalo = setInterval(() => {
+                tempo--;
+                if (tempo > 0) tText.innerText = `A redirecionar em ${tempo}s...`;
+                else clearInterval(intervalo);
+            }, 1000);
+
+            // Executa o redirecionamento após os 10 segundos para o novo link
+            setTimeout(() => { window.location.href = linkAfiliado; }, 10000);
+        }, 5000);
+    </script>
+
+</body>
+</html>
